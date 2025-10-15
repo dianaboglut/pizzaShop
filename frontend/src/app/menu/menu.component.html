@@ -23,6 +23,11 @@
               <i class="fas fa-receipt"></i> Orders
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" [routerLink]="['products']" routerLinkActive="active">
+              <i class="fas fa-receipt"></i> Products
+            </a>
+          </li>
           @if (authService.isAdmin()) {
             <li class="nav-item">
               <a class="nav-link" [routerLink]="['customers']" routerLinkActive="active">

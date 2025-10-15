@@ -10,7 +10,7 @@ export class RatingResourceService {
   private readonly httpClient = inject(HttpClient);
 
   getRating() {
-    return this.httpClient.get('http://localhost:3000/api/rating');
+    return this.httpClient.get('http://localhost:8081/api/rating');
   }
 
 

@@ -29,10 +29,10 @@ export class FeatureProductListComponent {
       value: 'price',
       label: 'Price'
     },
-    {
-      value: 'rating',
-      label: 'Rating'
-    }
+    // {
+    //   value: 'rating',
+    //   label: 'Rating'
+    // }
   ]);
 
   store = inject(featureProductListStore);

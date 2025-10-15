@@ -15,7 +15,7 @@ export class BurgerResourceService {
 
     const filtersParams = filters ? buildQueryParams(filters) : '';
 
-    return this.httpClient.get<any[]>('http://localhost:3000/api/filtered_burgers'+ filtersParams);
+    return this.httpClient.get<any[]>('http://localhost:8081/api/filtered_burgers'+ filtersParams);
   }
 
 

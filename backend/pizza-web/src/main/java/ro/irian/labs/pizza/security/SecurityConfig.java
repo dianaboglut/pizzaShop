@@ -26,10 +26,14 @@ public class SecurityConfig {
                                            UserDetailsService uds, CorsConfigurationSource corsConfigurationSource) throws Exception {
         JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtUtil, uds);
         http.csrf(AbstractHttpConfigurer::disable)
-            .cors(cors -> cors.configurationSource(corsConfigurationSource))
+            .cors(cors -> cors.configurationSource(corsConfigurationSource)).headers(headers -> headers.frameOptions(frameOtions -> frameOtions.sameOrigin()))
             .authorizeHttpRequests((authorizeHttpRequests) ->
                     authorizeHttpRequests
                             .requestMatchers("/auth/**").permitAll()
+                            .requestMatchers("/h2-console/**").permitAll()
+                            .requestMatchers("/api/rating").permitAll()
+                            .requestMatchers("/api/filtered_*").permitAll()
+                            .requestMatchers("/pizza/**").permitAll()
                             .anyRequest().authenticated()
             )
             .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class);

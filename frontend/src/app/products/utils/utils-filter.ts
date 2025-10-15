@@ -10,10 +10,14 @@ export function buildQueryParams(
     const { value, matchMode } = filters[key];
     if (value == null) continue;  // skip null or undefined
 
-    const k = encodeURIComponent(key);
-    const m = encodeURIComponent(matchMode);
-    const v = encodeURIComponent(value);
-    parts.push(`${k}[${m}]=${v}`);
+    // Build the parameter key including the operator
+    const paramKey = `${key}[${matchMode}]`;
+
+    // Encode full key and value
+    const encodedKey = encodeURIComponent(paramKey);
+    const encodedValue = encodeURIComponent(value);
+
+    parts.push(`${encodedKey}=${encodedValue}`);
   }
 
   if (parts.length === 0) return "";

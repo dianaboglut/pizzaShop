@@ -16,6 +16,8 @@ import {RatingResourceService} from '../../data-access/rating.resource.service';
 
 
 export const featureProductListStore = signalStore(
+  // Defining the store base state
+  // Every field becomes a signal
   withState({
     loading: 0,
     pizzas: [] as PizzaModel[],
@@ -27,6 +29,8 @@ export const featureProductListStore = signalStore(
   }),
 
   withComputed((state) => ({
+    // Defines signals that reactively compute new values whenever their dependencies change
+    // so when state.pizzas() chaneges, state.pizzasAsProducts() will be updated
     pizzasAsProducts: computed<ProductModel[]>(() => {
       return state.pizzas().map(pizza => {
         return {
@@ -69,6 +73,8 @@ export const featureProductListStore = signalStore(
 
   })),
 
+  // Builds one reactive list of all products (pizzas + burgers + pasta) with ratings merged in and sorted by the current sort configuration.
+  // Whenever any of these signals changes — pizzas, ratings, or sort the computed products list updates automatically.
   withComputed((state) => ({
     products: computed<ProductModel[]>(() => {
       return [...state.pizzasAsProducts(), ...state.burgersAsProducts(), ...state.pastasAsProducts()]
@@ -82,6 +88,7 @@ export const featureProductListStore = signalStore(
     })
   })),
 
+  // This is where you define store actions — similar to NgRx Effects, but much simpler and localized.
   withMethods((state, pizzaService = inject(PizzaResourceService), burgerService = inject(BurgerResourceService), pastaService = inject(PastaResourceService), rating = inject(RatingResourceService)) => ({
     loadPizzas: rxMethod< ProductFilter | null>(
       pipe(
@@ -158,6 +165,8 @@ export const featureProductListStore = signalStore(
       patchState(state, {sortConfig: s})
     }
   })),
+
+  // Automatically runs when the store is initialized similar to ngOnInit() for components.
   withHooks({
     onInit(store) {
       store.loadPizzas(store.filters)
